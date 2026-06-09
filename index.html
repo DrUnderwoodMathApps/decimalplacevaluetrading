@@ -1,0 +1,261 @@
+<div style="padding: 20px; font-family: Arial, sans-serif; background: white; border-radius: 12px;">
+    <h2 style="font-size: 18px; font-weight: bold; margin-bottom: 20px; color: #333;">Decimal Place Value Table</h2>
+    
+    <div style="background: #e8f4f8; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 2px solid #0984e3;">
+        <div style="font-size: 14px; color: #666; margin-bottom: 8px;">Decimal Value</div>
+        <div style="font-size: 32px; font-weight: bold; color: #0984e3;" id="decimalValue">0.00000</div>
+    </div>
+    
+    <div style="overflow-x: auto; margin-bottom: 20px; border: 2px solid #333; border-radius: 8px;">
+        <table style="width: 100%; border-collapse: collapse; background: white;">
+            <thead>
+                <tr style="background: #f0f0f0;">
+                    <th style="padding: 12px; border: 1px solid #ccc; text-align: center; font-size: 14px; font-weight: bold;">Tens<br>(10)</th>
+                    <th style="padding: 12px; border: 1px solid #ccc; text-align: center; font-size: 14px; font-weight: bold;">Ones<br>(1)</th>
+                    <th style="padding: 12px; border: 1px solid #ccc; text-align: center; font-size: 14px; font-weight: bold;">Tenths<br>(0.1)</th>
+                    <th style="padding: 12px; border: 1px solid #ccc; text-align: center; font-size: 14px; font-weight: bold;">Hundredths<br>(0.01)</th>
+                    <th style="padding: 12px; border: 1px solid #ccc; text-align: center; font-size: 14px; font-weight: bold;">Thousandths<br>(0.001)</th>
+                    <th style="padding: 12px; border: 1px solid #ccc; text-align: center; font-size: 14px; font-weight: bold;">Ten Thousandths<br>(0.0001)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #ff9999; text-align: center;">
+                        <button onclick="unpack('tens')" id="unpackTens" style="padding: 8px 12px; background: #ff6b6b; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 90%; min-height: 36px;">UNPACK</button>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #ff9999; text-align: center;">
+                        <button onclick="unpack('ones')" id="unpackOnes" style="padding: 8px 12px; background: #ff6b6b; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 90%; min-height: 36px;">UNPACK</button>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #ff9999; text-align: center;">
+                        <button onclick="unpack('tenths')" id="unpackTenths" style="padding: 8px 12px; background: #ff6b6b; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 90%; min-height: 36px;">UNPACK</button>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #ff9999; text-align: center;">
+                        <button onclick="unpack('hundredths')" id="unpackHundredths" style="padding: 8px 12px; background: #ff6b6b; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 90%; min-height: 36px;">UNPACK</button>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #ff9999; text-align: center;">
+                        <button onclick="unpack('thousandths')" id="unpackThousandths" style="padding: 8px 12px; background: #ff6b6b; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 90%; min-height: 36px;">UNPACK</button>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #ff9999; text-align: center;">
+                        <button onclick="unpack('tenThousandths')" id="unpackTenThousandths" disabled style="padding: 8px 12px; background: #cc5555; color: white; border: none; border-radius: 6px; cursor: not-allowed; font-weight: bold; width: 90%; min-height: 36px; opacity: 0.5;">UNPACK</button>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #99ccff; text-align: center;">
+                        <button onclick="pack('tens')" id="packTens" disabled style="padding: 8px 12px; background: #5588dd; color: white; border: none; border-radius: 6px; cursor: not-allowed; font-weight: bold; width: 90%; min-height: 36px; opacity: 0.5;">PACK</button>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #99ccff; text-align: center;">
+                        <button onclick="pack('ones')" id="packOnes" style="padding: 8px 12px; background: #0066cc; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 90%; min-height: 36px;">PACK</button>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #99ccff; text-align: center;">
+                        <button onclick="pack('tenths')" id="packTenths" style="padding: 8px 12px; background: #0066cc; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 90%; min-height: 36px;">PACK</button>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #99ccff; text-align: center;">
+                        <button onclick="pack('hundredths')" id="packHundredths" style="padding: 8px 12px; background: #0066cc; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 90%; min-height: 36px;">PACK</button>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #99ccff; text-align: center;">
+                        <button onclick="pack('thousandths')" id="packThousandths" style="padding: 8px 12px; background: #0066cc; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 90%; min-height: 36px;">PACK</button>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #99ccff; text-align: center;">
+                        <button onclick="pack('tenThousandths')" id="packTenThousandths" style="padding: 8px 12px; background: #0066cc; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 90%; min-height: 36px;">PACK</button>
+                    </td>
+                </tr>
+                
+                <tr style="background: #e0e0e0;">
+                    <td style="padding: 12px; border: 1px solid #ccc; text-align: center; font-weight: bold; color: #333;">Tens</td>
+                    <td style="padding: 12px; border: 1px solid #ccc; text-align: center; font-weight: bold; color: #333;">Ones</td>
+                    <td style="padding: 12px; border: 1px solid #ccc; text-align: center; font-weight: bold; color: #333;">Tenths</td>
+                    <td style="padding: 12px; border: 1px solid #ccc; text-align: center; font-weight: bold; color: #333;">Hundredths</td>
+                    <td style="padding: 12px; border: 1px solid #ccc; text-align: center; font-weight: bold; color: #333;">Thousandths</td>
+                    <td style="padding: 12px; border: 1px solid #ccc; text-align: center; font-weight: bold; color: #333;">Ten Thousandths</td>
+                </tr>
+                
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #f9f9f9; text-align: center;">
+                        <input type="number" id="tensInput" value="0" min="0" max="999" onchange="updateValues()" oninput="updateValues()" style="width: 80%; padding: 8px; border: 1px solid #999; border-radius: 4px; font-size: 16px; font-weight: bold; text-align: center;">
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #f9f9f9; text-align: center;">
+                        <input type="number" id="onesInput" value="0" min="0" max="999" onchange="updateValues()" oninput="updateValues()" style="width: 80%; padding: 8px; border: 1px solid #999; border-radius: 4px; font-size: 16px; font-weight: bold; text-align: center;">
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #f9f9f9; text-align: center;">
+                        <input type="number" id="tenthsInput" value="0" min="0" max="999" onchange="updateValues()" oninput="updateValues()" style="width: 80%; padding: 8px; border: 1px solid #999; border-radius: 4px; font-size: 16px; font-weight: bold; text-align: center;">
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #f9f9f9; text-align: center;">
+                        <input type="number" id="hundredthsInput" value="0" min="0" max="999" onchange="updateValues()" oninput="updateValues()" style="width: 80%; padding: 8px; border: 1px solid #999; border-radius: 4px; font-size: 16px; font-weight: bold; text-align: center;">
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #f9f9f9; text-align: center;">
+                        <input type="number" id="thousandthsInput" value="0" min="0" max="999" onchange="updateValues()" oninput="updateValues()" style="width: 80%; padding: 8px; border: 1px solid #999; border-radius: 4px; font-size: 16px; font-weight: bold; text-align: center;">
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #ccc; background: #f9f9f9; text-align: center;">
+                        <input type="number" id="tenThousandthsInput" value="0" min="0" max="999" onchange="updateValues()" oninput="updateValues()" style="width: 80%; padding: 8px; border: 1px solid #999; border-radius: 4px; font-size: 16px; font-weight: bold; text-align: center;">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+        <button onclick="addExample()" style="flex: 1; min-width: 120px; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px;">Add Example</button>
+        <button onclick="clearAll()" style="flex: 1; min-width: 120px; padding: 10px; background: #ff9800; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px;">Clear All</button>
+        <button onclick="randomValues()" style="flex: 1; min-width: 120px; padding: 10px; background: #2196F3; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px;">Random Values</button>
+    </div>
+    
+    <div id="feedback" style="padding: 12px; border-radius: 6px; text-align: center; min-height: 20px; font-weight: bold; display: none;"></div>
+
+    <script>
+        const places = ['tens', 'ones', 'tenths', 'hundredths', 'thousandths', 'tenThousandths'];
+        
+        function getInputValue(place) {
+            const input = document.getElementById(place + 'Input');
+            return parseInt(input.value) || 0;
+        }
+        
+        function setInputValue(place, value) {
+            const input = document.getElementById(place + 'Input');
+            input.value = Math.max(0, Math.min(999, value));
+            updateValues();
+        }
+        
+        function unpack(place) {
+            const currentValue = getInputValue(place);
+            if (currentValue <= 0) {
+                showFeedback(`No ${place} to unpack!`, 'error');
+                return;
+            }
+            
+            const currentIndex = places.indexOf(place);
+            if (currentIndex >= places.length - 1) {
+                showFeedback(`Cannot unpack ${place} - already smallest unit!`, 'error');
+                return;
+            }
+            
+            const nextPlace = places[currentIndex + 1];
+            const nextValue = getInputValue(nextPlace);
+            
+            if (nextValue + 10 > 999) {
+                showFeedback(`Cannot unpack - would exceed limit!`, 'error');
+                return;
+            }
+            
+            setInputValue(place, currentValue - 1);
+            setInputValue(nextPlace, nextValue + 10);
+            
+            showFeedback(`Unpacked 1 ${place} into 10 ${nextPlace}!`, 'success');
+        }
+        
+        function pack(place) {
+            const currentValue = getInputValue(place);
+            if (currentValue < 10) {
+                showFeedback(`Need at least 10 ${place} to pack!`, 'error');
+                return;
+            }
+            
+            const currentIndex = places.indexOf(place);
+            if (currentIndex <= 0) {
+                showFeedback(`Cannot pack ${place} - already largest unit!`, 'error');
+                return;
+            }
+            
+            const prevPlace = places[currentIndex - 1];
+            const prevValue = getInputValue(prevPlace);
+            
+            if (prevValue + 1 > 999) {
+                showFeedback(`Cannot pack - would exceed limit!`, 'error');
+                return;
+            }
+            
+            setInputValue(place, currentValue - 10);
+            setInputValue(prevPlace, prevValue + 1);
+            
+            showFeedback(`Packed 10 ${place} into 1 ${prevPlace}!`, 'success');
+        }
+        
+        function updateValues() {
+            const tens = getInputValue('tens');
+            const ones = getInputValue('ones');
+            const tenths = getInputValue('tenths');
+            const hundredths = getInputValue('hundredths');
+            const thousandths = getInputValue('thousandths');
+            const tenThousandths = getInputValue('tenThousandths');
+            
+            const decimalValue = (tens * 10) + (ones * 1) + (tenths * 0.1) + (hundredths * 0.01) + (thousandths * 0.001) + (tenThousandths * 0.0001);
+            document.getElementById('decimalValue').textContent = Math.round(decimalValue * 100000) / 100000;
+            
+            updateButtonStates();
+        }
+        
+        function updateButtonStates() {
+            places.forEach((place, index) => {
+                const value = getInputValue(place);
+                const placeName = place.charAt(0).toUpperCase() + place.slice(1);
+                const unpackBtn = document.getElementById('unpack' + placeName);
+                const packBtn = document.getElementById('pack' + placeName);
+                
+                unpackBtn.disabled = value <= 0 || index >= places.length - 1;
+                packBtn.disabled = value < 10 || index <= 0;
+                
+                if (!unpackBtn.disabled && index < places.length - 1) {
+                    const nextPlace = places[index + 1];
+                    const nextValue = getInputValue(nextPlace);
+                    if (nextValue + 10 > 999) {
+                        unpackBtn.disabled = true;
+                    }
+                }
+                
+                if (!packBtn.disabled && index > 0) {
+                    const prevPlace = places[index - 1];
+                    const prevValue = getInputValue(prevPlace);
+                    if (prevValue + 1 > 999) {
+                        packBtn.disabled = true;
+                    }
+                }
+            });
+        }
+        
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.style.display = 'block';
+            
+            if (type === 'success') {
+                feedback.style.background = '#d4edda';
+                feedback.style.color = '#155724';
+                feedback.style.border = '1px solid #c3e6cb';
+            } else {
+                feedback.style.background = '#f8d7da';
+                feedback.style.color = '#721c24';
+                feedback.style.border = '1px solid #f5c6cb';
+            }
+            
+            setTimeout(() => {
+                feedback.style.display = 'none';
+            }, 3000);
+        }
+        
+        function addExample() {
+            setInputValue('tens', 1);
+            setInputValue('ones', 2);
+            setInputValue('tenths', 3);
+            setInputValue('hundredths', 4);
+            setInputValue('thousandths', 5);
+            setInputValue('tenThousandths', 6);
+            showFeedback('Added example: 12.34566', 'success');
+        }
+        
+        function clearAll() {
+            places.forEach(place => {
+                setInputValue(place, 0);
+            });
+            showFeedback('Cleared all values', 'success');
+        }
+        
+        function randomValues() {
+            places.forEach(place => {
+                setInputValue(place, Math.floor(Math.random() * 10));
+            });
+            showFeedback('Generated random values', 'success');
+        }
+        
+        updateValues();
+    </script>
+</div>
